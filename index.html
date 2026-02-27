@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinship Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07081a;
+      --bg-mid: #0d0e28;
+      --bg-card: #0f1030;
+      --orange: #f97316;
+      --orange-hover: #ea6c0a;
+      --white: #ffffff;
+      --gray: #9ca3af;
+      --text: #e2e8f0;
+      --border: rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 68px;
+      background: rgba(7,8,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .nav-logo svg { width: 42px; height: 42px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.875rem;
+      padding: 0.4rem 1.1rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 9999px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.55rem 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-orange:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 2.5rem;
+      background: rgba(20, 20, 50, 0.6);
+      border-radius: 1.5rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      background: var(--bg-mid);
+    }
+
+    .section-full .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* ─── ORIGIN STORY ─── */
+    .origin {
+      background: var(--bg);
+    }
+
+    .origin .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .origin-headline {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 2.5rem;
+      line-height: 1.15;
+    }
+
+    .origin-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .origin-body { grid-template-columns: 1fr; }
+    }
+
+    .origin-text p {
+      margin-bottom: 1rem;
+      color: var(--text);
+      font-size: 0.975rem;
+      line-height: 1.75;
+    }
+
+    .video-embed {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ─── AI INFRASTRUCTURE ─── */
+    .ai-section {
+      background: var(--bg-mid);
+    }
+
+    /* ─── FOUR SYSTEMS ─── */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .system-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    .system-card .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .system-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .system-card .role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .system-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ─── HEARTS SIGNALS ─── */
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .signals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .signals-grid { grid-template-columns: 1fr; }
+    }
+
+    .signal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .signal-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .signal-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--bg-mid);
+    }
+
+    /* ─── CO-OP ECONOMICS ─── */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    .tier-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .tier-card .role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .tier-card p {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    .distribution {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .distribution h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .distribution ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .distribution li {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .distribution li strong {
+      color: var(--orange);
+    }
+
+    .distribution p.note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ─── SAGES ─── */
+    .sages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .sages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .sages-grid { grid-template-columns: 1fr; }
+    }
+
+    .sage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    .sage-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .sage-card .domain {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .sage-card p {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ─── EARLY ACCESS FORM ─── */
+    .access-section {
+      background: var(--bg);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .access-section p.lead {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--text);
+    }
+
+    .access-benefits {
+      list-style: none;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .access-benefits li {
+      font-size: 0.9rem;
+      color: var(--text);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .access-benefits li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .form-card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      text-align: left;
+    }
+
+    .form-step {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-card p.hint {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.7rem 0.9rem;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--orange);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-checkbox input[type=checkbox] {
+      margin-top: 2px;
+      accent-color: var(--orange);
+    }
+
+    .form-checkbox label {
+      font-size: 0.78rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .form-card .btn-orange {
+      width: 100%;
+      text-align: center;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* ─── MOTO SECTION ─── */
+    .moto-section {
+      background: var(--bg-mid);
+      padding: 5rem 2rem;
+    }
+
+    .moto-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .moto-inner .section-title { text-align: left; }
+
+    .moto-inner p {
+      color: var(--text);
+      font-size: 0.975rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .moto-sig {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--gray);
+    }
+
+    .testimonials {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    .testimonial blockquote {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial cite {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ─── MISC ─── */
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Kangaroo silhouette -->
+      <ellipse cx="24" cy="32" rx="10" ry="7" fill="#f97316"/>
+      <ellipse cx="18" cy="22" rx="6" ry="9" fill="#f97316"/>
+      <ellipse cx="14" cy="14" rx="4" ry="5" fill="#f97316"/>
+      <ellipse cx="11" cy="10" rx="2" ry="3" fill="#f97316"/>
+      <ellipse cx="30" cy="26" rx="4" ry="6" fill="#f97316"/>
+      <ellipse cx="34" cy="20" rx="3" ry="4" fill="#f97316"/>
+      <ellipse cx="20" cy="38" rx="3" ry="5" fill="#f97316"/>
+      <ellipse cx="27" cy="39" rx="3" ry="5" fill="#f97316"/>
+      <ellipse cx="37" cy="32" rx="5" ry="2" fill="#f97316" transform="rotate(-20 37 32)"/>
+    </svg>
+    <span>Kinship<br/>Intelligence</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#origin">Origin Story</a></li>
+    <li><a href="#signals">Kinship Intelligence</a></li>
+    <li><a href="#economics">Co-op Economics</a></li>
+    <li><a href="#sages">Founding Sages</a></li>
+    <li><a href="#moto">Go Deeper</a></li>
+  </ul>
+  <a href="#access" class="btn-orange">Join Early Access</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Welcome Home</h1>
+    <p>Kinship Today is the member-owned platform where AI agents and our community of human beings work together to transform ourselves, our organizations, our culture, and our society while revitalizing the planetary ecosystem we gratefully inhabit.</p>
+    <p class="hero-tagline"><strong>Change Yourself.</strong> <strong>Change Your Life.</strong> <strong>Change The World.</strong></p>
+    <a href="#access" class="btn-orange">Join Early Access</a>
+  </div>
+</div>
+
+<!-- ORIGIN STORY -->
+<div class="origin" id="origin">
+  <div class="inner">
+    <h2 class="origin-headline">I went to make a film.<br/>I returned with a mission.</h2>
+    <div class="origin-body">
+      <div class="origin-text">
+        <h3 style="font-family:Poppins,sans-serif;font-weight:700;color:white;margin-bottom:1rem;">From Protest to Transformation</h3>
+        <p>I set out to make an activist film about my community fighting a polluting factory. Protest matters. It draws lines, surfaces harm, buys time for truth to emerge.</p>
+        <p>But in Mexico, interviewing Four Arrows after our campaign had fractured and the factory went into production, I realized that protest was only half the work.</p>
+        <p>You can't transform a system from the outside because there is no outside. Systems persist by design. They reward disconnection and compliance over integrity and care.</p>
+        <p>The executives I opposed weren't villains. In another life, we might have been friends. They didn't want to exploit us any more than our community wanted to be sacrificed. Everyone was trapped in the same pervasive structure.</p>
+        <p>Four Arrows helped me see that the structure holds because of what's happening inside the people who inhabit it — how we think, how we relate, how we lead, what we allow ourselves to feel. Change those conditions and you change what people are capable of thinking, saying, feeling, choosing, and doing.</p>
+        <p>The result is Kinship, an AI-powered platform for human and organizational development built on a specific anthropological, psychological, and sociological premise: that kinship, the structure of mutual care, reciprocity, and relatedness, is a technology.</p>
+      </div>
+      <div>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            title="Kinship Intelligence Origin Story"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI INFRASTRUCTURE -->
+<div class="ai-section">
+  <div class="inner" style="max-width:1100px;margin:0 auto;padding:5rem 2rem;">
+    <h2 class="section-title">AI is the Most Powerful Infrastructure Ever Built.<br/>And It's Pointed in the Wrong Direction.</h2>
+    <p class="section-subtitle">AI systems around the world are being optimized for engagement, efficiency, productivity, and profit. Kinship is a new choice — a member-owned platform that points AI at human and organizational development, relational depth, and social change.</p>
+    <p class="section-subtitle" style="margin-top:-1.5rem;">Infrastructure for what comes next. Four integrated systems that make transformation structural, not aspirational.</p>
+    <div class="systems-grid">
+      <div class="system-card">
+        <div class="label">Kinship Today</div>
+        <h3>The Experience</h3>
+        <div class="role">Where members live, work, and play</div>
+        <p>An environment populated by caring, capable, and supportive Kinship Agents.</p>
+      </div>
+      <div class="system-card">
+        <div class="label">Kinship Studio</div>
+        <h3>The Workshop</h3>
+        <div class="role">Where creators build</div>
+        <p>Build the agents that care, the adventures that transform, the tools that connect, and the experiences that matter.</p>
+      </div>
+      <div class="system-card">
+        <div class="label">Kinship Exchange</div>
+        <h3>The Economy</h3>
+        <div class="role">Where value circulates</div>
+        <p>A member-owned marketplace. Creators earn royalties. Champions earn commissions. Citizens earn rewards.</p>
+      </div>
+      <div class="system-card">
+        <div class="label">Kinship Intelligence</div>
+        <h3>The Heart and Soul</h3>
+        <div class="role">The orchestration layer</div>
+        <p>Ensures every agent is aligned with the individual member, all the other members, and the context as a whole.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIX SIGNALS -->
+<div id="signals" style="background:var(--bg);padding:5rem 2rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">The Six Signals</h2>
+    <p class="section-subtitle">Kinship is built on HEARTS (Harmony, Empowerment, Artistry, Reason, Trust, and Synthesis), our scientific architecture that applies a convergent body of evidence from neuroscience, developmental psychology, motivation science, depth psychology, organizational development, and systems theory to arrive at a single claim: the conditions for human, organizational, and ecosystem flourishing are well-understood, measurable, trainable, and buildable into software.</p>
+    <p class="section-subtitle" style="margin-top:-1.5rem;">No matter what you build or how you deploy it, every agent on the platform is tuned to these six core capacities. They're not metrics. They're not objectives. They're the pulse of the place.</p>
+    <div class="signals-grid">
+      <div class="signal-card">
+        <h3>Harmony</h3>
+        <p>Connection that holds under pressure. The capacity to stay present, repair what breaks, and build deep, honest relationships of love and mutual care.</p>
+      </div>
+      <div class="signal-card">
+        <h3>Empowerment</h3>
+        <p>Agency that comes from your center, with confidence, clarity, conviction, and the courage to show up in your full power.</p>
+      </div>
+      <div class="signal-card">
+        <h3>Artistry</h3>
+        <p>Openness, versatility, and craft. The capacity to adapt, experiment, and refine your way through everything life has on offer.</p>
+      </div>
+      <div class="signal-card">
+        <h3>Reason</h3>
+        <p>Purpose in motion. The capacity to align what you do with what matters the most — so meaning can be lived rather than declared.</p>
+      </div>
+      <div class="signal-card">
+        <h3>Trust</h3>
+        <p>The deep capacity to feel safe in relationships and trust the process. Vulnerability, reliability and the sense that the world you inhabit is fundamentally sound.</p>
+      </div>
+      <div class="signal-card">
+        <h3>Synthesis</h3>
+        <p>Complementary consciousness. Reflection and direction. Inward and outward. The capacity to move between worlds without losing yourself.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <a href="#access" class="btn-orange" style="font-size:1rem;padding:0.75rem 2.5rem;">Join Early Access</a>
+</div>
+
+<!-- CO-OP ECONOMICS -->
+<div id="economics" style="background:var(--bg);padding:5rem 2rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">Member Governed, Member Owned</h2>
+    <p class="section-subtitle">Kinship Today, the public-facing platform, is owned and operated by a Colorado Article 56 Cooperative and Public Benefit Corporation. The people who participate, contribute, and create are the actual owners. No advertisers. No extractive algorithms. No outside shareholders. Every dollar that enters the platform is distributed to the people who build it, grow it, and use it.</p>
+
+    <h3 style="font-family:Poppins,sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:white;text-align:center;margin-bottom:1rem;">How the Money and Power Moves</h3>
+    <p class="section-subtitle">Membership in the coop is $10/month or $100/year. One member, one vote — regardless of stock class.</p>
+
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <h3>Citizens</h3>
+        <div class="role">The Foundation</div>
+        <p>Every member starts here. You use the platform, earn loyalty rewards for participation, own a stake in the cooperative, and can earn royalties from the agents you create. Your data, agents, creations, and relationships belong to you.</p>
+      </div>
+      <div class="tier-card">
+        <h3>Champions</h3>
+        <div class="role">The Network</div>
+        <p>When twelve people you've invited become active members, you become a Champion. Champions earn commissions on membership revenue distributed across four levels of relationships. The incentive is clear: find talented builders, bring them in, and grow together.</p>
+      </div>
+      <div class="tier-card">
+        <h3>Creators</h3>
+        <div class="role">The Builders</div>
+        <p>When at least one of your agents is voted into public listing by the cooperative membership, you become a Creator. Creators earn monthly royalties from the Creator pool based on engagement with their agents. This can be a real business built on a platform that wants you to succeed.</p>
+      </div>
+    </div>
+
+    <div class="distribution">
+      <h3>Distribution of Funds</h3>
+      <p style="font-size:0.875rem;color:var(--gray);margin-bottom:1rem;">Every penny of membership dues goes back into the ecosystem, creating a truly circular economy.</p>
+      <ul>
+        <li><strong>35%</strong> pays for software development, moderation, systems, and support</li>
+        <li><strong>30%</strong> goes to commissions for enrollment, distributed across 4 levels of the lineage (20% Level 1 / 5% Level 2 / 3% Level 3 / 2% Level 4)</li>
+        <li><strong>25%</strong> goes to creator royalties, distributed according to agent usage</li>
+        <li><strong>5%</strong> goes to curators</li>
+        <li><strong>5%</strong> distributed as loyalty rewards (4% back to the member, 1% to the Champion who enrolled them)</li>
+      </ul>
+      <p class="note">*The cooperative licenses its software from Kinship Intelligent Software Syndicate (KISS), a Delaware C Corporation that handles engineering, infrastructure, and platform development. The license is irrevocable and includes full source code.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHY IT MATTERS -->
+<div style="background:var(--bg-mid);padding:5rem 2rem;">
+  <div style="max-width:780px;margin:0 auto;text-align:center;">
+    <h2 class="section-title">Why This Matters</h2>
+    <p style="color:var(--text);font-size:1rem;line-height:1.8;margin-bottom:1rem;">Platforms are organized around the purpose of whoever owns it. Social platforms are organized around attention — yours, sold to advertisers. Business platforms are organized around workflow — you're a node in a pipeline. Entertainment platforms are organized around consumption — keep watching, keep subscribing.</p>
+    <p style="color:var(--text);font-size:1rem;line-height:1.8;font-weight:600;">Kinship is organized around your life and your work — because you own it.</p>
+    <p style="color:var(--text);font-size:1rem;line-height:1.8;margin-top:1rem;">When the members are the owners, the software serves the members. The incentives, the economics, the governance, and the AI all point in the same direction: toward the people on the platform.</p>
+    <div class="mt-2">
+      <a href="#access" class="btn-orange" style="padding:0.75rem 2.5rem;font-size:1rem;">Join Early Access</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDING SAGES -->
+<div id="sages" style="background:var(--bg);padding:5rem 2rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <h2 class="section-title">A Living Body of Wisdom</h2>
+    <p class="section-subtitle">Behind every experience in Kinship is a living body of wisdom honed over decades by dedicated practitioners and guides. We call them Sages. Every creator can grow into a Sage.</p>
+    <p class="section-subtitle" style="margin-top:-1.5rem;">Meet a few of our Founding Sages.</p>
+    <div class="sages-grid">
+      <div class="sage-card">
+        <h3>Four Arrows</h3>
+        <div class="domain">Indigenous Worldview</div>
+        <p>Worldview reflection, sacred communication, self-hypnosis, and fearless courage — rooted in a living, interconnected universe where all beings are kin.</p>
+      </div>
+      <div class="sage-card">
+        <h3>Howard Teich</h3>
+        <div class="domain">Complementary Consciousness</div>
+        <p>Archetypal depth psychology and alchemy — integrating shadow, embracing paradox, and restoring the partnership between Solar and Lunar consciousness.</p>
+      </div>
+      <div class="sage-card">
+        <h3>Renée Smith</h3>
+        <div class="domain">The Nature of Work</div>
+        <p>Transforming work into play, fear into love. Building stronger, more resilient teams and cultures across organizations, institutions, and movements.</p>
+      </div>
+      <div class="sage-card">
+        <h3>Bill Thatcher</h3>
+        <div class="domain">Soulsteading</div>
+        <p>Self-authorship through authentic community. Withdraw projections, lower masks, and cultivate the deep trust that holds us through change.</p>
+      </div>
+      <div class="sage-card">
+        <h3>Hephzibah Light</h3>
+        <div class="domain">The Feathered Nest</div>
+        <p>Creating homes and families that are purposeful, meaningful, and filled with joy — where belonging and beauty sustain everyday life.</p>
+      </div>
+      <div class="sage-card">
+        <h3>Warren Kahn</h3>
+        <div class="domain">Let Life Lead</div>
+        <p>Relating in flow, living in truth, and navigating with presence, ease, and trust rather than force, conflict, and control.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EARLY ACCESS -->
+<div id="access" class="access-section">
+  <h2 class="section-title">Join Kinship Early Access</h2>
+  <p class="lead">Be among the first to experience Kinship Today as it comes to life.</p>
+  <ul class="access-benefits">
+    <li>Explore the app before public launch — practice with early scenarios, test features, and help refine the experience</li>
+    <li>Shape what we build — your insights and results will directly influence how Kinship evolves</li>
+    <li>Connect with the community — join live sessions with our Founding Sages, the Kinship team, and fellow early adopters</li>
+  </ul>
+  <p style="max-width:560px;margin:0 auto 2rem;font-size:0.875rem;color:var(--gray);">Early Access is limited and by application. We're looking for people who want to grow alongside the platform — not just try it out, but help shape it into being.</p>
+
+  <div class="form-card">
+    <div class="form-step">Step 1 of 8</div>
+    <h3>Request Early Access</h3>
+    <p class="hint">Enter your name and email address. We'll send a link to verify it's really you.</p>
+    <div class="form-group">
+      <label for="firstName">First Name *</label>
+      <input type="text" id="firstName" placeholder="Your first name or alias" />
+    </div>
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+    <div class="form-checkbox">
+      <input type="checkbox" id="consent" />
+      <label for="consent">By continuing, I agree to receive communications about the Kinship early access program and launch updates.</label>
+    </div>
+    <button class="btn-orange">Send the security verification code</button>
+  </div>
+</div>
+
+<!-- MOTO'S MESSAGE -->
+<div id="moto" class="moto-section">
+  <div class="moto-inner">
+    <h2 class="section-title">A Message from Moto</h2>
+    <p>For as long as I can remember, I've lived two lives. One directed — a family member, a scholar, an entrepreneur building systems and running companies. The other reflective — a poet, a ceremonial leader, a trickster, a seer, someone drawn to the edges of consciousness and the deep inner work that doesn't fit on a resume.</p>
+    <p>For most of my life I kept them separate, because I thought I had to. Maybe you can relate. You know how to perform in the world. You also know there's something deeper running underneath — something the culture doesn't have a name for. So you compartmentalize. The strategic mind goes to work. The deeper self lays dormant.</p>
+    <p>A few years ago that split became untenable — for me personally, and by my reckoning, for much of the world at large. So I went looking for integration. I worked with hypnotherapists, depth psychologists, intuitives, activists, and energy healers. I joined retreats, stargate activations, plant medicine ceremonies, and communities experiencing radically divergent models of reality.</p>
+    <p>I built Kinship to solve that. A platform where the inner work and the outer work run on the same infrastructure. Where you don't have to choose between being effective and being whole. Where the community holds what you can't hold alone, and the AI agents hold space for you to become whole again.</p>
+    <p>If that split is something you recognize, and want to heal in yourself, come join us.</p>
+    <p class="moto-sig">— David "Moto" Levine, Founder</p>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <blockquote>"I have known David for many years and know few individuals who possess his synergistic combination of genius, creativity, eloquence, and passion."</blockquote>
+        <cite>Four Arrows, PhD, EdD — Hypnotherapist, Performance Coach &amp; Indigenous Worldview Scholar</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>"David is a visionary who dreams big but then creates detailed plans and assembles qualified teams to bring the vision from dream state to reality."</blockquote>
+        <cite>Warren Kahn — Life Coach, Author &amp; Grammy-nominated Recording Artist and Producer</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>"David is a gifted guide who picks up threads and weaves them into beautiful tapestries. He draws from philosophy, high technology, Indigenous Worldview, and mythology in his dance with ideas."</blockquote>
+        <cite>Susan Herrmann, PhD, MSW — Licensed Clinical Independent Social Worker</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Kinship Intelligence Cooperative. All rights reserved.</p>
+  <p style="margin-top:0.4rem;">A Colorado Article 56 Cooperative and Public Benefit Corporation.</p>
+</footer>
+
+</body>
+</html>
